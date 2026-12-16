@@ -218,14 +218,6 @@ To delete the database, uninstall the add-on with the "Also remove app data" opt
 
 
 
-### Error Handling
-| Situation | Behavior |
-| :--- | :--- |
-| Error processing a single track (permission denied, corrupted file) | The error is logged, and processing continues for the remaining files. |
-| Failed disk write | The track's state in the add-on's database is not updated—a write attempt will be retried in the next sync loop. |
-| Subsonic server is unavailable | The sync cycle is skipped, and a retry is performed on the next scheduled run (if configured). |
-| Failed to delete a low-rated file | The error is logged, and deletion will be reattempted during the next sync cycle. |
-
 
 <br/>
 
