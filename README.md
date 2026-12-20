@@ -34,7 +34,7 @@ An application for automatically synchronizing 1-5 star ratings and likes betwee
 
 - Deletion of low-rated tracks (optional): tracks with a 1★ or 0.5★ rating are deleted from the disk.
 
-- Atomic writes (optional): The Copy-Save-Replace mode protects audio files from corruption during simultaneous writes by multiple users/processes when the media library is accessed over a network (SMB/NFS). Atomic writing is disabled by default to prevent SSD wear.
+- Atomic writes (optional): The Copy-Save-Replace mode protects audio files from corruption during simultaneous writes by multiple users/processes when the media library is accessed over a network (SMB/NFS).
 
 - Independent processing of ratings and likes: you can choose to sync only likes or only ratings. 
 
