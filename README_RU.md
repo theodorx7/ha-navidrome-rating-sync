@@ -28,7 +28,7 @@
 
 - Совместимость с лайками в формате MusicBee (тег LOVE RATING). 
 
-- Поддерживаемые форматы: FLAC, OGG, Opus, MP3, AIFF, WAV (ID3v2.4), APE, WavPack (APEv2), M4A (AAC/ALAC), WMA. Остальные форматы пропускаются без сообщений в логе.
+- Поддерживаемые форматы: FLAC, OGG, Opus, MP3, AIFF, WAV (ID3v2.4), APE, WavPack (APEv2), M4A (AAC/ALAC), WMA.  
 
 - Гибкое расписание: запуск по интервалу, ежедневно в точное время или вручную из Home Assistant (кнопка / автоматизация).
 
