@@ -206,11 +206,6 @@ EXAMPLE: In "Navidrome → Files" one-way mode, suppose you turn off rating sync
 
 
 
-### Concurrency Protection
-A run command received while a sync loop is already executing will be ignored. This prevents overlapping cycles and redundant track processing if a button is double-clicked or multiple Home Assistant automations trigger simultaneously.
-
-
-
 ### App Database
 Track state snapshots are stored in the application database.
 If you make drastic changes to the configuration (user, library path, etc.), resetting the database may be necessary.
