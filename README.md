@@ -212,9 +212,9 @@ A run command received while a sync loop is already executing will be ignored. T
 
 
 ### App Database
-Track state snapshots are stored in the app's database. Restarting or updating the add-on does not affect the database.  
-However, a database reset might be necessary if you drastically change the configuration (e.g., changing the user, library path, etc.).  
-To delete the database, uninstall the add-on with the "Also remove app data" option checked, and reinstall it.
+Track state snapshots are stored in the application database.
+If you make drastic changes to the configuration (user, library path, etc.), resetting the database may be necessary.
+To reset the database, uninstall the app with the “Also delete the app configuration folder” option enabled and reinstall the app.
 
 
 
