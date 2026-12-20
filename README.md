@@ -26,7 +26,7 @@ An application for automatically synchronizing 1-5 star ratings and likes betwee
 
 - Compatibility with MusicBee likes (LOVE RATING tag).
 
-- Supported formats: FLAC, OGG, Opus, MP3, AIFF, WAV (ID3v2.4), APE, WavPack (APEv2), M4A (AAC/ALAC), WMA. Other formats are skipped without generating log messages.
+- Supported formats: FLAC, OGG, Opus, MP3, AIFF, WAV (ID3v2.4), APE, WavPack (APEv2), M4A (AAC/ALAC), WMA.
 
 - Flexible scheduling: run at set intervals, daily at a specific time, or manually via Home Assistant (button / automation).
 
