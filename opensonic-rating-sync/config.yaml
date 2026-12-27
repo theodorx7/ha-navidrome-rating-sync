@@ -10,7 +10,7 @@ arch:
   - amd64
 startup: application
 boot: auto
-init: false
+init: true
 stdin: true
 map:
   - media:rw

@@ -1,11 +1,8 @@
-FROM ghcr.io/home-assistant/base:latest
+FROM python:3.15.3-alpine
 
-RUN apk add --no-cache python3 \
-    && apk add --no-cache --virtual .build-deps py3-pip \
-    && pip install --no-cache-dir --break-system-packages \
-        py-opensonic==10.4.1 \
-        mutagen==1.48.1 \
-    && apk del .build-deps
+RUN pip install --no-cache-dir \
+        py-opensonic==11.0.0 \
+        mutagen==1.48.1
 
 WORKDIR /app
 
