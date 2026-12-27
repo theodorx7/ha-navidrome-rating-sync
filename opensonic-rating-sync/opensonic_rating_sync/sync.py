@@ -35,9 +35,7 @@ class SyncAgent:
             port=config.get('server_port'),
         )
         try:
-            ok = self.conn.ping()
-            if not ok:
-                raise ConnectionError()
+            self.conn.ping()
             logger.info(f"Connected to server: {base_url}:{config['server_port']}")
         except Exception as e:
             self.conn.cleanup()
@@ -392,7 +390,7 @@ class SyncAgent:
     
         song_path = song.path
         if not song_path:
-            logger.error(f"Track {song_id} | {self._track_label(song)} has no attribute 'path'. Skip.")
+            logger.error(f"Track {song_id} | {self._track_label(song)} has no path. Skip.")
             return False, False
     
         raw_path = song_path

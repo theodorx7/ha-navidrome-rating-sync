@@ -21,8 +21,6 @@ class SubsonicError(Exception):
     """Subsonic API error with the code and message from the server response."""
 
     def __init__(self, code: int | None, message: str | None):
-        self.code = code
-        self.message = message
         super().__init__(f"Subsonic API error {code}: {message}")
 
 
@@ -85,8 +83,9 @@ class SubsonicClient:
             raise SubsonicError(err.get("code"), err.get("message"))
         return response
 
-    def ping(self) -> bool:
-        return self._call("ping").get("status") == "ok"
+    def ping(self) -> None:
+        if self._call("ping").get("status") != "ok":
+            raise ConnectionError()
 
     def search_songs(self, song_count: int, song_offset: int,
                      music_folder_id: int | None = None) -> list[Song]:
@@ -119,7 +118,6 @@ class SubsonicClient:
         self._call("unstar", {"id": song_id})
 
     def set_rating(self, song_id: str, rating: int) -> None:
-        rating = int(rating)
         if not 0 <= rating <= 5:
             raise ValueError(f"Rating must be 0..5: {rating}")
         self._call("setRating", {"id": song_id, "rating": rating})
