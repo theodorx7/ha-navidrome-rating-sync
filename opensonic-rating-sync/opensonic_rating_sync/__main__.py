@@ -28,18 +28,13 @@ UI_TO_INTERNAL = {
     },
 }
 
-def _map(field: str, value: str) -> str:
-    """Directly maps UI string to internal technical name."""
-    return UI_TO_INTERNAL[field][value]
-
 def _parse_daily_time(target_time: str) -> datetime.time:
-    """Normalizes 'H[:MM[:SS]]' into a time object: missing or unreadable units are 0, out-of-range values wrap."""
+    """Parse 'H[:MM[:SS]]': missing/unreadable units become 0; out-of-range values wrap."""
     units = (target_time.split(":") + ["0", "0"])[:3]
     parts = [int(unit) % limit if unit.isdigit() else 0 for unit, limit in zip(units, (24, 60, 60))]
     return datetime.time(*parts)
 
 def setup_logging(debug: bool):
-    """Initializes the logger for HA App. Output goes to stdout."""
     level = logging.DEBUG if debug else logging.INFO
     
     logger = logging.getLogger()
@@ -68,7 +63,6 @@ def setup_logging(debug: bool):
     logger.addHandler(console_handler)
 
 def load_config() -> dict:
-    """Reading addon configuration from /data/options.json."""
     with OPTIONS_PATH.open("r", encoding="utf-8") as fh:
         raw = json.load(fh)
 
@@ -79,9 +73,9 @@ def load_config() -> dict:
         "user":                 raw["user"],
         "password":             raw["password"],
         "music_folder_id":      raw["music_folder_id"],
-        "sync_mode":            _map("sync_mode",            raw["sync_mode"]),
-        "conflict_resolution":  _map("conflict_resolution",  raw["conflict_resolution"]),
-        "sync_schedule_type":   _map("sync_schedule_type",   raw["sync_schedule_type"]),
+        "sync_mode":            UI_TO_INTERNAL["sync_mode"][raw["sync_mode"]],
+        "conflict_resolution":  UI_TO_INTERNAL["conflict_resolution"][raw["conflict_resolution"]],
+        "sync_schedule_type":   UI_TO_INTERNAL["sync_schedule_type"][raw["sync_schedule_type"]],
         "sync_interval_hours":  max(1, int(raw.get("sync_interval_hours") or 1)),
         "sync_time":            str(raw.get("sync_time") or "").strip(),
         "dry_run":              bool(raw["dry_run"]),
@@ -93,7 +87,6 @@ def load_config() -> dict:
     }
 
 def stdin_listener(trigger_event: threading.Event, sync_running_event: threading.Event):
-    """Background thread for reading STDIN (commands from Home Assistant)."""
     stdin_logger = logging.getLogger(__name__)
     for line in sys.stdin:
         line = line.strip()
@@ -122,7 +115,6 @@ def main() -> None:
     setup_logging(config["debug"])
     logger = logging.getLogger(__name__)
     
-    # Initialize manual trigger mechanism via STDIN
     manual_trigger = threading.Event()
     sync_running = threading.Event()
     stdin_thread = threading.Thread(target=stdin_listener, args=(manual_trigger, sync_running), daemon=True)
@@ -148,11 +140,10 @@ def main() -> None:
         success = True
         sync_running.set()
         try:
-            agent = SyncAgent(config)
-            agent.run_sync()
+            SyncAgent(config).run_sync()
         except Exception as e:
             success = False
-            # Log and PROCEED — transient network errors shouldn't take down the addon or trigger watchdog restarts.
+            # Log and continue: transient sync errors must not trigger a watchdog restart.
             logger.error("Synchronization error: %s", e, exc_info=True)
         finally:
             sync_running.clear()
@@ -182,7 +173,6 @@ def main() -> None:
                 second=parsed_time.second, microsecond=0
             )
             
-            # If the target time has already passed today, we will reschedule it for tomorrow.
             if target <= now:
                 target += datetime.timedelta(days=1)
             
@@ -194,8 +184,7 @@ def main() -> None:
         else:
             logger.info("Sync completed successfully. Next run: %s", next_time_str)
 
-        triggered = manual_trigger.wait(timeout=sleep_seconds)
-        if triggered:
+        if manual_trigger.wait(timeout=sleep_seconds):
             manual_trigger.clear()
 
 if __name__ == "__main__":
