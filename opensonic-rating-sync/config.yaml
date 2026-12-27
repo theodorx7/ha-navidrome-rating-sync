@@ -1,5 +1,5 @@
 name: Navidrome Rating Sync
-version: "1.1.0"
+version: "1.2.0"
 slug: navidrome-rating-sync
 description: >-
   Syncing 5-star ratings and favorites (MusicBee LOVE RATING) between audio files and Navidrome. Supported sync modes: two-way, one-way (Files → Navidrome / Navidrome → Files).
@@ -40,7 +40,7 @@ schema:
   server_port: int?
   user: str
   password: password
-  music_folder_id: str  # ID of the Music Library on the Subsonic server
+  music_folder_id: str
   dry_run: bool
   sync_mode: list(Two-way|File → Server|Server → File)
   conflict_resolution: list(Server wins|File wins)
