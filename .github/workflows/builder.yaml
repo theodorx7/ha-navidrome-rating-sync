@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "opensonic-rating-sync/**"
+      - "subsonic-rating-sync/**"
   workflow_dispatch:
 
 concurrency:
@@ -37,7 +37,7 @@ jobs:
         id: info
         uses: home-assistant/actions/helpers/info@2026.11.0
         with:
-          path: ./opensonic-rating-sync
+          path: ./subsonic-rating-sync
       - name: Normalize app information
         id: normalize
         env:
@@ -86,7 +86,7 @@ jobs:
         with:
           arch: ${{ matrix.arch }}
           container-registry-password: ${{ secrets.GITHUB_TOKEN }}
-          context: ./opensonic-rating-sync
+          context: ./subsonic-rating-sync
           image: ${{ matrix.image }}
           image-tags: |
             ${{ needs.prepare.outputs.version }}

@@ -6,7 +6,7 @@ RUN pip install --no-cache-dir \
 
 WORKDIR /app
 
-COPY opensonic_rating_sync/ ./opensonic_rating_sync/
+COPY subsonic_rating_sync/ ./subsonic_rating_sync/
 COPY run.sh /
 RUN chmod a+x /run.sh
 

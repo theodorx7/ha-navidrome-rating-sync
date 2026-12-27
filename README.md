@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://github.com/theodorx7/ha-navidrome-rating-sync">
-    <img src="opensonic-rating-sync/logo.png" alt="Logo" width="180" style="vertical-align: middle; margin-right: 15px;">
+    <img src="subsonic-rating-sync/logo.png" alt="Logo" width="180" style="vertical-align: middle; margin-right: 15px;">
   </a>
   <h1 style="display: inline-block; vertical-align: middle; margin: 0;">
     Home Assistant App: Navidrome Rating Sync
@@ -212,7 +212,7 @@ To reset the database, uninstall the app with the “Also delete the app configu
 
 
 
-<br/>
+<br>
 
 <a id="donate"></a>
 ## ❤️ Support the project
