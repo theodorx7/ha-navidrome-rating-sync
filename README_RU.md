@@ -15,7 +15,7 @@
   <a href="#donate"><img src="https://img.shields.io/static/v1?label=DONATE&message=USDT%20&labelColor=555&color=26A17B&style=for-the-badge" alt="DONATE USDT"></a> &thinsp; <a href="https://donate.stream/donate_6a8404d5ea133"><img src="https://img.shields.io/badge/DONAT.stream-fc0?style=for-the-badge&logo=heart&logoColor=white" alt="DONAT.stream"></a>
 </div>
 
-[English](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README.md) | [Russian](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README_RU.md)
+[English](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README.md) | [Русский](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README_RU.md)
 
 Приложение для автоматической синхронизации рейтингов (от 1 до 5 звёзд) и лайков между аудиофайлами и сервером Navidrome (Subsonic/OpenSubsonic API).
 
@@ -72,8 +72,6 @@ Navidrome не умеет импортировать оценки из файл�
     - Сетевой диск (SMB) — [инструкция как подключить в Home Assistant](https://www.home-assistant.io/common-tasks/os/#network-storage)
 - При изменениии оценки в тегах файла, должна обновляться и `mtime` — дата изменения файла.
 
-Приложение протестировано только с Navidrome. Теоретически синхронизация может работать и с другими Subsonic серверами, так как используется стандартное API (работа с библиотекой сервера — py-opensonic, работа с тегами файлов — mutagen).
-
 
 
 ## Установка
@@ -94,9 +92,9 @@ https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repositor
 
 - Выберите режим синхронизации, расписание, и включите режим Dry Run (настоятельно рекомендуется для первого раза).
 
-- Запустите приложение, выполнив первое подключение к Navidrome, чтобы создать виртуальный плеер "Rating Sync Agent [Python]". Поскольку Navidrome по умолчанию отдает относительные пути, приложение не сможет сопоставить треки сервера с файлами на диске и сообщит об ошибке.
+- Запустите приложение, выполнив первое подключение к Navidrome, чтобы создать виртуальный плеер `Rating Sync [Service]`. Поскольку Navidrome по умолчанию отдает относительные пути, приложение не сможет сопоставить треки сервера с файлами на диске и сообщит об ошибке.
 
-- В веб-интерфейсе Navidrome авторизуйтесь под тем же пользователем, которого указали в настройках приложения. Перейдите в Preferences → Players → Откройте настройки клиента "Rating Sync Agent [Python]" → Включите опцию «Report Real Path» → Save.
+- В веб-интерфейсе Navidrome перейдите в Preferences → Players → Откройте настройки клиента `Rating Sync [Service]` → Включите опцию «Report Real Path» → Save.
 
 - Перезапустите приложение и откройте лог — вкладка «Журнал», проверьте, корректны ли планируемые изменения (тестовые записи в режиме Dry Run в логе будут помечены префиксом [DRY-RUN]).
 

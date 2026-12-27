@@ -4,7 +4,7 @@
 
 <br>
 
-[English](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README.md) | [Russian](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README_RU.md)
+[English](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README.md) | [Русский](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README_RU.md)
 
 An application for automatically synchronizing 1-5 star ratings and likes between audio files and a Navidrome server (Subsonic/OpenSubsonic API).
 
@@ -58,8 +58,6 @@ Audio file tags do not store the date a rating was applied or changed. Navidrome
     - An external drive mounted to HAOS — [guide](https://gist.github.com/microraptor/be170ea642abeb937fc030175ae89c0c)
     - Network attached storage (SMB) — [how to connect in Home Assistant](https://www.home-assistant.io/common-tasks/os/#network-storage)
 - When a rating tag is modified in a file, its `mtime` (file modification date) must be updated.
-
-The app has only been tested with Navidrome. In theory, synchronization should work with other Subsonic servers since it uses the standard API (py-opensonic for the server library, mutagen for file tags).
 
 <br>
   

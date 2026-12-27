@@ -15,7 +15,7 @@
   <a href="#donate"><img src="https://img.shields.io/static/v1?label=DONATE&message=USDT%20&labelColor=555&color=26A17B&style=for-the-badge" alt="DONATE USDT"></a> &thinsp; <a href="https://donate.stream/donate_6a8404d5ea133"><img src="https://img.shields.io/badge/DONAT.stream-fc0?style=for-the-badge&logo=heart&logoColor=white" alt="DONAT.stream"></a>
 </div>
 
-[English](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README.md) | [Russian](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README_RU.md)
+[English](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README.md) | [Русский](https://github.com/theodorx7/ha-navidrome-rating-sync/blob/main/README_RU.md)
 
 An application for automatically synchronizing 1-5 star ratings and likes between audio files and a Navidrome server (Subsonic/OpenSubsonic API).
 
@@ -70,8 +70,6 @@ Audio file tags do not store the date a rating was applied or changed. Navidrome
     - Network attached storage (SMB) — [how to connect in Home Assistant](https://www.home-assistant.io/common-tasks/os/#network-storage)
 - When a rating tag is modified in a file, its `mtime` (file modification date) must be updated.
 
-The app has only been tested with Navidrome. In theory, synchronization should work with other Subsonic servers since it uses the standard API (py-opensonic for the server library, mutagen for file tags).
-
 
 
 ## Installation
@@ -91,9 +89,9 @@ https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repositor
 
 - Select the sync mode, schedule, and enable Dry Run mode (highly recommended for the first run).
 
-- Start the add-on. This will make the initial connection to Navidrome and create a virtual player called "Rating Sync Agent [Python]". Since Navidrome returns relative paths by default, the app won't be able to map server tracks to local files yet and will throw an error.
+- Start the add-on. This will make the initial connection to Navidrome and create a virtual player called `Rating Sync [Service]`. Since Navidrome returns relative paths by default, the app won't be able to map server tracks to local files yet and will throw an error.
 
-- Log into the Navidrome web interface using the same user you configured in the app. Go to Preferences → Players → Open the settings for the "Rating Sync Agent [Python]" client → Enable the "Report Real Path" option → Save.
+- In the Navidrome web interface, go to Preferences → Players → Open the settings for the `Rating Sync [Service]` client → Enable the "Report Real Path" option → Save.
 
 - Restart the add-on and open the "Log" tab. Check if the planned changes are correct (test records in Dry Run mode will be prefixed with `[DRY-RUN]`).
 

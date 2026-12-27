@@ -1,7 +1,7 @@
 FROM python:3.15.3-alpine
 
 RUN pip install --no-cache-dir \
-        py-opensonic==11.0.0 \
+        urllib3==2.8.1 \
         mutagen==1.48.1
 
 WORKDIR /app

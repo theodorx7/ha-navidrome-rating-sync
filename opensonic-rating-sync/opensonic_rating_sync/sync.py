@@ -5,7 +5,7 @@ import time
 import datetime
 from .database import get_track_state, upsert_track_state, get_meta, set_meta, reset_cache, delete_track_state
 from . import ratings
-import libopensonic
+from .subsonic import SubsonicClient
 
 logger = logging.getLogger(__name__)
 
@@ -28,12 +28,11 @@ class SyncAgent:
             host = host.split(':')[0]
         base_url = f"{config['server_protocol']}://{host}"
         
-        self.conn = libopensonic.Connection(
+        self.conn = SubsonicClient(
             base_url,
             username=config.get('user'),
             password=config.get('password'),
             port=config.get('server_port'),
-            app_name="Rating Sync Agent"
         )
         try:
             ok = self.conn.ping()
@@ -47,15 +46,21 @@ class SyncAgent:
 
     def _track_label(self, song, file_path=None):
         """Formats a string as: Artist - Title | Filename"""
-        artist = getattr(song, "artist", None) or ""
-        title = getattr(song, "title", None) or "<untitled>"
+        artist = song.artist or ""
+        title = song.title or "<untitled>"
         artist_title = f"{artist} - {title}" if artist else title
-        name = os.path.basename(file_path) if file_path else getattr(song, "path", None) or "<path missing>"
+        name = os.path.basename(file_path) if file_path else song.path or "<path missing>"
         return f"{artist_title} | {name}"
 
     def run_sync(self):
+        try:
+            self._run_sync()
+        finally:
+            self.conn.cleanup()
+
+    def _run_sync(self):
         start_time = time.time()
-        logger.info(f"Sync started in mode: {self.sync_mode}")
+        logger.info(f"Sync started in mode: {self.sync_mode}{' [DRY-RUN]' if self.config['dry_run'] else ''}")
 
         # Detect option changes: reset file cache when a frozen field is enabled
         prev_ratings = get_meta('sync_ratings')
@@ -75,7 +80,7 @@ class SyncAgent:
         if self.config['delete_low_rated'] and server_songs:
             try:
                 self._library_root = os.path.commonpath(
-                    [os.path.dirname(s.path) for s in server_songs if getattr(s, 'path', None)])
+                    [os.path.dirname(s.path) for s in server_songs if s.path])
             except ValueError:
                 logger.debug("Deletion log disabled: server returned inconsistent paths.")
 
@@ -97,7 +102,6 @@ class SyncAgent:
                 if u_file: disk_updates += 1
                 if u_server: server_updates += 1
             except RuntimeError:
-                self.conn.cleanup()
                 raise
             except Exception as e:
                 logger.error(f"Error processing track: {self._track_label(song)}: {e}", exc_info=True)
@@ -118,8 +122,6 @@ class SyncAgent:
                 logger.info(f"      Files deleted: {self.deleted_count}")
         logger.info(f"      Execution time: {formatted_time}")
 
-        self.conn.cleanup()
-
     def _fetch_all_server_songs(self):
         songs = []
         try:
@@ -127,14 +129,11 @@ class SyncAgent:
             offset = 0
             count_per_request = 500
             while True:
-                result = self.conn.search3(query="", song_count=count_per_request, song_offset=offset,
-                                           artist_count=0, album_count=0, music_folder_id=mf_id)
-                fetched_songs = result.song or []
+                fetched_songs = self.conn.search_songs(song_count=count_per_request, song_offset=offset, music_folder_id=mf_id)
                 songs.extend(fetched_songs)
                 if len(fetched_songs) < count_per_request: break
                 offset += count_per_request
         except Exception as e:
-            self.conn.cleanup()
             logger.error(f"Error fetching tracks (search3): {e}", exc_info=True)
             raise ConnectionError(f"Failed to fetch tracks from server: {e}") from e
         return songs
@@ -400,8 +399,9 @@ class SyncAgent:
         if os.path.isabs(raw_path):
             file_path = raw_path
         else:
-            logger.error("Received relative path from server. Enable absolute paths on the server for client 'Rating Sync Agent [Python]'.")
-            logger.error("If you are using Navidrome: in the menu, open the 'Players' section ---> Find and open the client settings named 'Rating Sync Agent [Python]' ---> Enable the 'Report Real Path' option ---> Click SAVE")
+            player_name = SubsonicClient.PLAYER_NAME
+            logger.error(f"Received relative path from server. Enable absolute paths on the server for client '{player_name}'.")
+            logger.error(f"If you are using Navidrome: in the menu, open the 'Players' section ---> Find and open the client settings named '{player_name}' ---> Enable the 'Report Real Path' option ---> Click SAVE")
             raise RuntimeError("Server returns relative paths instead of absolute.")
 
         # Optional deletion of low-rated tracks (independent of the sync mode): 1★ on the server.
@@ -553,10 +553,10 @@ class SyncAgent:
             if write_server:
                 if w_srv_star:
                     if t_star == 1 and srv_starred == 0:
-                        self.conn.star([song_id])
+                        self.conn.star(song_id)
                         actual_srv_star_write = True
                     elif t_star == 0 and srv_starred == 1:
-                        self.conn.unstar([song_id])
+                        self.conn.unstar(song_id)
                         actual_srv_star_write = True
                 if w_srv_rate:
                     if t_rate_os != srv_rating:
