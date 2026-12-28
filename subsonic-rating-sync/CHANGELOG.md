@@ -1,12 +1,6 @@
 <!-- https://developers.home-assistant.io/docs/apps/presentation#keeping-a-changelog -->
 
-<h2 align="left">1.2.0 – 2026-12-27 </h2>
-
-<div align="left">
-  <a href="https://github.com/theodorx7/ha-navidrome-rating-sync#donate"><img src="https://img.shields.io/static/v1?label=DONATE&message=USDT%20&labelColor=555&color=26A17B&style=for-the-badge" alt="DONATE USDT"></a> &thinsp; <a href="https://donate.stream/donate_6a8404d5ea133"><img src="https://img.shields.io/badge/DONAT.stream-fc0?style=for-the-badge&logo=heart&logoColor=white" alt="DONAT.stream"></a>
-</div>
-
-<br/>
+## 1.2.0 – 2026-12-27
 
 ⚠️ Breaking changes
 The current client identifier `Rating Sync Agent [Python]` (the player name in Navidrome) has changed to `Rating Sync [Service]`, so previously configured syncing will stop working. After updating, you need to:
@@ -22,6 +16,12 @@ The current client identifier `Rating Sync Agent [Python]` (the player name in N
 - Subsonic API calls are now handled directly — the third-party `py-opensonic` library has been removed.
 - The client identifier is now fixed and will not change across updates — `Rating Sync [Service]`.
 - Code refactoring (no functional changes).
+
+<br>
+
+<div align="left">
+  <a href="https://github.com/theodorx7/ha-navidrome-rating-sync#donate"><img src="https://img.shields.io/static/v1?label=DONATE&message=USDT%20&labelColor=555&color=26A17B&style=for-the-badge" alt="DONATE USDT"></a> &thinsp; <a href="https://donate.stream/donate_6a8404d5ea133"><img src="https://img.shields.io/badge/DONAT.stream-fc0?style=for-the-badge&logo=heart&logoColor=white" alt="DONAT.stream"></a>
+</div>
 
 ## 1.1.0 – 2026-10-06
 
