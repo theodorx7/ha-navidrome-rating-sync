@@ -26,7 +26,7 @@ The current client identifier `Rating Sync Agent [Python]` (the player name in N
 ## 1.1.0 – 2026-10-06
 
 ### Added
-- New option **Delete low-rated tracks** (off by default): a track rated 1 star on the server or 0.5/1 star in its file tags is permanently deleted from disk.
+New option **Delete low-rated tracks** (off by default): a track rated 1 star on the server or 0.5/1 star in its file tags is permanently deleted from disk.
 
 ## 1.0.1 – 2026-09-30
 
@@ -44,8 +44,8 @@ The current client identifier `Rating Sync Agent [Python]` (the player name in N
 - Other minor adjustments.
 
 ### Added
-- Atomic saving: temporary files left over from interrupted writes are now cleared from the disk.
+Atomic saving: temporary files left over from interrupted writes are now cleared from the disk.
 
 ## 1.0.0 – 2026-09-05
 
-- Initial release
+Initial release
